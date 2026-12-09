@@ -153,7 +153,7 @@ Cargo class and the targeting signal each rank all six known adjacent cargos fir
 
 **Every listed shell was detected and every cargo that fell inside a window ranked first.** The four remaining misses are all distal cargo, which no neighbourhood scan can reach at any window size.
 
-Every known cargo in a window was given a biologically correct class: the ferritin-like cargos as encapsulated ferritin, the peroxidases as DyP. Of 80 candidates scanned, 12 matched some cargo class; the non-cargo matches were all co-located ferritin-like and rubrerythrin genes in the *P. furiosus* iron locus, and adding two further genomes added none. Full table in [validation/report.md](validation/report.md) and [cargo_class_calls.tsv](validation/cargo_class_calls.tsv).
+Every known cargo in a window was given a biologically correct class: the ferritin-like cargos as encapsulated ferritin, the peroxidases as DyP. Of 118 candidates scanned, 14 matched some cargo class (8 listed cargos, the co-located ferritin-like/rubrerythrin genes in the *P. furiosus* iron locus, and the RefSeq-annotated Family 2A cysteine desulfurase in *M. smegmatis*). Full table in [validation/report.md](validation/report.md) and [cargo_class_calls.tsv](validation/cargo_class_calls.tsv).
 
 | Organism | Known cargo | Outcome |
 | :--- | :--- | :--- |
@@ -204,25 +204,7 @@ pixi run python validation/run_validation.py
 - Disorder prediction for Family 2 N-terminal domains, instead of using length as a proxy.
 - Targeting modes for Family 2B, 3 and 4 once their mechanisms are characterised.
 - More encapsulin family profiles.
-- Structure prediction and peptide-shell docking.
-- Machine-learning scoring, if enough validated examples exist.
-- Web UI.
 - Metagenome-scale parallelization.
-
-## How to cite
-
-```bibtex
-@software{cargofinder,
-  author = {Erkan, Abdulbaki},
-  title = {cargofinder: candidate cargo discovery and ranking for encapsulin nanocompartments},
-  year = {2026},
-  url = {https://github.com/abakierkan/cargofinder}
-}
-```
-
-See [CITATION.cff](CITATION.cff).
-
-This project was developed with AI coding assistance, and the author reviewed the methods.
 
 ## License
 

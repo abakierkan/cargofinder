@@ -79,8 +79,9 @@
   for both cargo class and consensus similarity. Scores from v0.1 are not
   comparable with these.
 - README and `docs/methods.md` now state plainly that the method is not new and
-  credit Andreas & Giessen (2021) as its source, and document that Family 2B and
-  Family 3 have no Pfam profile and so cannot be detected at all.
+  credit Andreas & Giessen (2021) as its source, and document that Family 3 has
+  no Pfam profile (while Family 2B has no dedicated entry, PF19307 detects 2B
+  shells in practice).
 
 
 ## [0.1.0]

@@ -55,14 +55,14 @@ not in those datasets, and for seeing why each candidate ranks where it does.
 
 $$\text{Score} = 0.25\,S_\text{distance} + 0.15\,S_\text{operon} + 0.15\,S_\text{target} + 0.30\,S_\text{cargo} + 0.05\,S_\text{tail} + 0.10\,S_\text{recurrence}$$
 
-Weights must be non-negative and sum to 1. Defaults are in `src/cargofinder/data/default_weights.json`; override them with `--weights`. Each row reports all four components.
+Weights must be non-negative and sum to 1. Defaults are in `src/cargofinder/data/default_weights.json`; override them with `--weights`. Each row reports all six components.
 
 | Component | Definition |
 | :--- | :--- |
 | $S_\text{distance}$ | $(W - d + 1) / W$ for gene distance $d \le W$. With $W=5$: 1.0, 0.8, 0.6, 0.4, 0.2 |
 | $S_\text{operon}$ | 1.0 for a likely operon member, 0.5 for same strand otherwise, 0.0 for opposite strand |
 | $S_\text{cargo}$ | 1.0 if the candidate matches an encapsulin-cargo-specific Pfam family (PF22277, PF24309), 0.6 for a broad cargo-class family, 0.0 for no match |
-| $S_\text{target}$ | **Family 1 shell:** best normalised ungapped BLOSUM62 similarity of the terminal slice to the published Family 1 TP consensus `SDGSLGIGSLKRS`. **Family 2A shell:** length of the unannotated N-terminal extension, ramped from 0 at 30 residues to 1 at 225. See section 3c |
+| $S_\text{target}$ | **Family 1 shell:** best normalised ungapped BLOSUM62 similarity of the terminal slice to the published Family 1 TP consensus `SDGSLGIGSLKRS`. **Family 2A shell:** length of the unannotated N-terminal extension, ramped from 0 at 30 residues to 1 at 225. See section 3a |
 | $S_\text{tail}$ | $0.6\,h + 0.4\,\min(1, g / 0.35)$, where $h$ is the fraction of A, V, I, L, M, F, W, P and $g$ is the fraction of G, S |
 | $S_\text{tail}$ with motifs | $0.8 \times$ the above $+\ 0.2\,m$, where $m$ is 1 if any motif matches the C-terminus |
 | $S_\text{recurrence}$ | 0.2 for one gene, 0.6 for two, 1.0 for three or more independent genes in the cluster |
@@ -110,7 +110,7 @@ are related to one another, but it is the reason $S_\text{tail}$ was cut from
 0.25 to 0.05 in favour of the two signals with a literature basis. See
 `validation/report.md`.
 
-## 3c. Family-aware targeting
+## 3a. Family-aware targeting
 
 Families do not recruit cargo the same way, so one targeting formula cannot
 serve them all. Andreas & Giessen (2021): "In classical encapsulins (Family 1),
@@ -155,8 +155,8 @@ between the anchors is a judgment call, the anchors are not.
 recognised, so a Family 2 candidate of an unknown class scores 0 — the same as
 a candidate with no extension. Length is also a crude proxy for what is really
 a disordered-domain interaction; the paper used DISOPRED3 to show the domain is
-disordered, which cargofinder does not attempt. And Family 2B has no Pfam shell
-profile, so it never reaches this code path at all.
+disordered, which cargofinder does not attempt. Family 2B has no dedicated Pfam
+entry, though PF19307 detects 2B shells in practice.
 
 ## 3b. Cargo class recognition
 
@@ -199,7 +199,7 @@ of E-value, since it is the more informative one.
    component must never be read as a filter. The benchmark cannot measure this
    failure mode at all, because every system in it is already characterised.
 
-## 3a. Prophage screening
+## 3c. Prophage screening
 
 Encapsulin shell proteins and bacteriophage major capsid proteins share the HK97
 fold and sit in the same Pfam clan, CL0373. A profile search for a shell
@@ -226,12 +226,12 @@ encapsulin, not about whether a given neighbour is cargo, and mixing the two
 would conflate them. It appears in `shells.tsv` and on every candidate row;
 `--drop-prophage-loci` excludes flagged loci.
 
-**Known gap in our source.** Andreas & Giessen list the domains they filtered on
+**Known gap in the source list.** Andreas & Giessen list the domains they filtered on
 as "PF0860, PF03354, PF04586, PF00589, PF05135". `PF0860` is not a well-formed
-Pfam accession, which have five digits, and the nearest valid accession, PF00860,
+Pfam accession (which have five digits), and the nearest valid accession, PF00860,
 is `Xan_ur_permease`, a xanthine/uracil permease family with no phage
-association. We could not determine what was intended and omitted it rather than
-guess. **Please check this against the paper.**
+association. Because the intended accession could not be determined, it was
+omitted rather than guessed.
 
 **Measured behaviour, not assumed.** In the benchmark control, 0 of 8 true
 encapsulin shells were wrongly flagged and 2 of 9 phage capsid hits were caught.
